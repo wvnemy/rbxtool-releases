@@ -1,0 +1,36 @@
+name: Thông báo bản sửa trên ticket
+on:
+  release:
+    types: [published, edited]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: ticket-release-${{ github.event.release.id }}
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.event.release.draft == false && github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const release = context.payload.release
+            if (!/^v\d+\.\d+\.\d+$/.test(release.tag_name)) return
+            const version = release.tag_name.slice(1)
+            const { data: assets } = await github.rest.repos.listReleaseAssets({...context.repo, release_id: release.id})
+            if (!assets.some(a => a.name === `RBX-Tool-${version}-portable.exe` && a.state === 'uploaded' && a.size > 0)) return
+            const ids = new Set(Array.from((release.body || '').matchAll(/^Đã sửa #([1-9]\d*)[ \t]*\r?$/gmi), m => Number(m[1])))
+            for (const issue_number of ids) {
+              const args = {...context.repo, issue_number}
+              const { data: issue } = await github.rest.issues.get(args)
+              if (issue.pull_request || !issue.labels.some(l => l.name === 'bug')) continue
+              const marker = `<!-- released-fix:${release.id} -->`
+              const comments = await github.paginate(github.rest.issues.listComments, args)
+              if (!comments.some(c => c.user.login === 'github-actions[bot]' && c.body?.includes(marker))) {
+                const body = `Bản **${version}** đã phát hành kèm bản sửa lỗi này. Bạn có thể cập nhật trong RBX Tool hoặc [tải bản Windows](${release.html_url}). Nếu vẫn gặp lỗi, hãy bình luận bên dưới kèm phiên bản đang dùng.\n\n${marker}`
+                await github.rest.issues.createComment({...args, body})
+                if (issue.state === 'open') await github.rest.issues.update({...args, state:'closed', state_reason:'completed'})
+              }
+            }
