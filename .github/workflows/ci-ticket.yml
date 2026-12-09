@@ -1,0 +1,50 @@
+name: Ghi nhận lỗi build
+on:
+  workflow_run:
+    workflows: ["Windows portable"]
+    types: [completed]
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  report:
+    if: >-
+      ${{ (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out') &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: rbx-ci-ticket-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const { owner, repo } = context.repo;
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
+              owner, repo, run_id: run.id, attempt_number: run.run_attempt, per_page: 100
+            });
+            const failed = jobs.filter(job => ['failure', 'timed_out'].includes(job.conclusion));
+            if (!failed.length) failed.push({ name: run.name, steps: [] });
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', labels: 'bug', per_page: 100
+            });
+            for (const job of failed) {
+              const step = job.steps?.find(s => ['failure', 'timed_out'].includes(s.conclusion))?.name || 'workflow';
+              const key = JSON.stringify([run.head_branch, job.name, step]);
+              const marker = '<!-- rbx-ci:' + Buffer.from(key).toString('base64') + ' -->';
+              const body = [marker, 'Windows portable gặp lỗi ở bước **' + step + '**.',
+                '', 'Nhánh hoặc tag: `' + run.head_branch + '`', 'Commit: `' + run.head_sha + '`',
+                '[Xem lần chạy #' + run.run_number + ', lần thử ' + run.run_attempt + '](' + run.html_url + '/attempts/' + run.run_attempt + ')'].join('\n');
+              const existing = open.find(i => !i.pull_request && i.user?.login === 'github-actions[bot]' && i.body?.startsWith(marker));
+              if (!existing) {
+                const { data } = await github.rest.issues.create({ owner, repo, labels: ['bug'],
+                  title: '[CI] ' + job.name + ' · ' + step + ' (' + run.head_branch + ')', body });
+                open.push(data);
+              } else if (existing.body !== body) {
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+              }
+            }
