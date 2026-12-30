@@ -29,10 +29,10 @@
 | Nhóm | Mô tả |
 | --- | --- |
 | **Liquid Glass V3** | Giao diện kính lỏng thời gian thực bằng GPU, chuyển Sáng / Tối lan mượt từ vị trí bấm, tích hợp sẵn font Inter tiếng Việt sắc nét. |
-| **Mini View V5.3** | Theo dõi nhiều cửa sổ Roblox thu gọn, mặc định CPU · 15%, RAM · Tự chỉnh thông minh, hỗ trợ RAM · Thử 500 và lưu bền cấu hình. |
+| **Mini View V5.3** | Theo dõi nhiều cửa sổ Roblox thu gọn, mặc định `CPU · 15%`, `RAM · Tự chỉnh` thông minh, hỗ trợ `RAM · Thử 500` và lưu bền cấu hình. |
 | **Multi-Account & Auto-Rejoin** | Quản lý hàng loạt tài khoản, xếp lưới cửa sổ, theo dõi FPS / CPU / RAM từng tab, tự động rejoin khi mất kết nối / crash mà không lặp vô hạn khi chuyển server. |
-| **Phiên bản Roblox (Safe)** | Tải trực tiếp từ CDN chính chủ Roblox (setup.rbxcdn.com), xác minh MD5 manifest & chữ ký số CN=Roblox Corporation, cảnh báo rõ trước khi tải bản cũ. |
-| **Tiện ích nhanh** | Nhấn **Ctrl+K** để mở bảng lệnh nhanh, **F1** để mở hướng dẫn sử dụng (HDSD), xuất Nhật ký chẩn đoán không chứa cookie/mật khẩu. |
+| **Phiên bản Roblox (`Safe`)** | Tải trực tiếp từ CDN chính chủ Roblox (`setup.rbxcdn.com`), xác minh MD5 manifest & chữ ký số `CN=Roblox Corporation`, cảnh báo rõ trước khi tải bản cũ. |
+| **Tiện ích nhanh** | Nhấn **`Ctrl+K`** để mở bảng lệnh nhanh, **`F1`** để mở hướng dẫn sử dụng (HDSD), xuất Nhật ký chẩn đoán không chứa cookie/mật khẩu. |
 
 ## Hình ảnh thực tế
 
@@ -61,12 +61,11 @@
 
 ## Cài đặt & Cập nhật
 
-Trong mục **Assets** của [bản phát hành mới nhất](https://github.com/wvnemy/rbxtool-releases/releases/latest), chọn tệp RBX-Tool-…-portable.exe. Người đang dùng RBX Tool có thể mở **Cài đặt → Kiểm tra → Tải bản mới** ngay trong ứng dụng.
+Trong mục **Assets** của [bản phát hành mới nhất](https://github.com/wvnemy/rbxtool-releases/releases/latest), chọn tệp `RBX-Tool-…-portable.exe`. Người đang dùng RBX Tool có thể mở **Cài đặt → Kiểm tra → Tải bản mới** ngay trong ứng dụng.
 
-- Toàn bộ tệp phát hành đều kèm SHA256SUMS.txt để đối chiếu toàn vẹn.
-- Phiên bản 6.2.4 và các bản Roblox kiểm thử từ CDN chính chủ đều đạt **0 threats** trên Windows Defender (MpCmdRun).
-- Xem video giới thiệu chất lượng Full HD (1920×1080, 30 fps): [RBX-Desk-6.2.4-Showcase.mp4](https://github.com/wvnemy/rbxtool-releases/releases/download/v6.2.4/RBX-Desk-6.2.4-Showcase.mp4)
+- Toàn bộ tệp phát hành đều kèm `SHA256SUMS.txt` để đối chiếu toàn vẹn.
+- Xem video giới thiệu chất lượng Full HD (`1920×1080`, 30 fps): [RBX-Desk-6.2.4-Showcase.mp4](https://github.com/wvnemy/rbxtool-releases/releases/download/v6.2.4/RBX-Desk-6.2.4-Showcase.mp4)
 
 ### Theo dõi lỗi đã báo
 
-Mỗi ticket có phần bình luận để theo dõi tiến độ. Khi bản sửa được phát hành, người bảo trì ghi một dòng Đã sửa #123 trong ghi chú release, thay 123 bằng số ticket. Bot sẽ đăng phiên bản và link tải vào ticket có nhãn ug, rồi đóng ticket. Bạn có thể phản hồi ngay trên ticket nếu lỗi vẫn xảy ra.
+Mỗi ticket có phần bình luận để theo dõi tiến độ. Khi bản sửa được phát hành, người bảo trì ghi một dòng `Đã sửa #123` trong ghi chú release, thay 123 bằng số ticket. Bot sẽ đăng phiên bản và link tải vào ticket có nhãn `bug`, rồi đóng ticket. Bạn có thể phản hồi ngay trên ticket nếu lỗi vẫn xảy ra.
